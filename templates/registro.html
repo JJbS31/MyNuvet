@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Registro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='registro.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='logo-mynuvet.jpg') }}" type="image/jpg">
+</head>
+<body>
+    <div class="logo-grande-container">
+        <img src="{{ url_for('static', filename='logo-myNuvet.png') }}" alt="Logo MyNuvet" class="logo-grande">
+    </div>
+    <div class="registro-container">
+        <h2>Registro</h2>
+        <div id="flash-message" class="flash-message"></div>
+        <form id="registroForm">
+            <div class="input-group">
+                <input type="text" name="usuario" placeholder="Usuario" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Contraseña" required>
+            </div>
+            <div class="input-group">
+                <select name="rol" required>
+                    <option value="usuario">Usuario</option>
+                    <option value="admin">Administrador</option>
+                </select>
+            </div>
+            <button type="submit">Registrarse</button>
+        </form>
+        <div class="extra-links">
+            ¿Ya tienes cuenta?
+            <a href="/" class="login-link">Inicia sesión</a>
+        </div>
+    </div>
+    <script>
+    document.getElementById('registroForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const response = await fetch('/registro', {
+            method: 'POST',
+            body: formData
+        });
+        const texto = await response.text();
+        document.getElementById('flash-message').textContent = texto;
+    }
+    </script>
+</body>
+</html>

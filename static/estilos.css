@@ -1,0 +1,196 @@
+/* Paleta inspirada en la imagen:
+   Verde menta: #79c6b0
+   Gris oscuro: #535353
+   Gris claro: #e9ecec
+   Blanco: #fff
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e9ecec 0%, #79c6b0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #535353;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #535353;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+h3 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: #535353;
+    font-size: 1.12rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.contenedor-formularios {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.formulario-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 280px;
+    max-width: 420px;
+}
+
+form {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(121, 198, 176, 0.14);
+    padding: 28px 38px 22px 38px;
+    margin-bottom: 24px;
+    width: 100%;
+    border: 2px solid #79c6b0;
+    transition: box-shadow 0.3s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+form:hover {
+    box-shadow: 0 6px 24px rgba(83, 83, 83, 0.14);
+    border-color: #535353;
+}
+
+input[type="number"], input[type="text"], input[type="datetime-local"] {
+    width: 80%;
+    padding: 12px 14px;
+    border: 1.5px solid #79c6b0;
+    border-radius: 7px;
+    font-size: 1rem;
+    background-color: #e9ecec;
+    color: #535353;
+    transition: border-color 0.2s, background 0.2s;
+    margin: 0 auto;
+    display: block;
+}
+
+input:focus {
+    border-color: #535353;
+    outline: none;
+    background: #fff;
+}
+
+button[type="submit"] {
+    width: 80%;
+    background: linear-gradient(90deg, #79c6b0 0%, #535353 100%);
+    color: #fff;
+    font-size: 1.09rem;
+    font-weight: 600;
+    padding: 13px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(83, 83, 83, 0.08);
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 8px;
+    margin: 0 auto;
+    display: block;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, #535353 0%, #79c6b0 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+#proximaCita {
+    margin: 12px auto 20px auto;
+    padding: 11px 18px;
+    background: #79c6b0;
+    border-radius: 8px;
+    font-size: 1.09rem;
+    color: #fff;
+    box-shadow: 0 1px 5px rgba(121, 198, 176, 0.09);
+    min-height: 28px;
+    max-width: 340px;
+    word-break: break-word;
+    text-align: center;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .contenedor-formularios {
+        flex-direction: column;
+        gap: 0;
+        align-items: center;
+    }
+    .formulario-box {
+        max-width: 100%;
+        margin-bottom: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .contenedor-formularios {
+        max-width: 98vw;
+    }
+    .formulario-box {
+        max-width: 98vw;
+        min-width: unset;
+    }
+    form {
+        padding: 16px 4vw;
+        max-width: 100%;
+    }
+    #proximaCita {
+        max-width: 96vw;
+        font-size: 1rem;
+    }
+    .logout-barra-centro {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.logout-btn {
+    background: linear-gradient(90deg, #79c6b0 0%, #535353 100%);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(121,198,176,0.09);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(90deg, #535353 0%, #79c6b0 100%);
+    color: #535353;
+    transform: translateY(-2px) scale(1.03);
+}
+}

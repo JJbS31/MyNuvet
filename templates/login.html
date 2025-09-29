@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='logo-mynuvet.jpg') }}" type="image/jpg">
+</head>
+<body>
+    <div class="logo-grande-container">
+        <img src="{{ url_for('static', filename='logo-myNuvet.png') }}" alt="Logo MyNuvet" class="logo-grande">
+    </div>
+    <div class="login-container">
+        <h2>Iniciar sesión</h2>
+        <div id="flash-message" class="flash-message"></div>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" name="usuario" placeholder="Usuario" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Contraseña" required>
+            </div>
+            <button type="submit">Ingresar</button>
+        </form>
+        <div class="extra-links">
+            ¿No tienes cuenta?
+             <a href="/registro" class="registro-link">Regístrate</a>
+        </div>
+    </div>
+    <script>
+    document.getElementById('loginForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const response = await fetch('/login', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await response.json();
+        if (data.access_token) {
+            localStorage.setItem('jwt', data.access_token);
+            localStorage.setItem('rol', data.rol);
+            window.location.href = "/cartilla";
+        } else {
+            document.getElementById('flash-message').textContent = data.msg || "Error de login";
+        }
+    }
+    </script>
+</body>
+</html>

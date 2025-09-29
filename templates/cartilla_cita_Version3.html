@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Veterinaria MyNuvet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='logo-mynuvet.jpg') }}" type="image/jpg">
+</head>
+<body>
+    <div class="logout-barra-centro">
+        <form id="logoutForm" method="GET" action="{{ url_for('logout') }}">
+            <button type="submit" class="logout-btn">Cerrar sesión</button>
+        </form>
+    </div>
+    <div class="contenedor-formularios">
+        <div class="formulario-box">
+            <h2>Datos de Mascota</h2>
+            <form id="formMascota">
+                <input type="number" name="idmascota" placeholder="ID Mascota" required>
+                <input type="text" name="Dueño" placeholder="Nombre del dueño" required>
+                <input type="text" name="nombreM" placeholder="Nombre de la mascota" required>
+                <input type="text" name="raza" placeholder="Raza" required>
+                <input type="number" name="numVacunas" placeholder="Número de vacunas" required>
+                <input type="number" name="peso" placeholder="Peso" required>
+                <input type="number" name="cantComida" placeholder="Cantidad de comida" required>
+                <button type="submit">Guardar Mascota</button>
+            </form>
+        </div>
+        <div class="formulario-box">
+            <h2>Agendar Cita</h2>
+            <form id="formCita">
+                <input type="number" name="idmascota" placeholder="ID Mascota" required>
+                <input type="datetime-local" name="proxcita" required>
+                <button type="submit">Agendar cita</button>
+            </form>
+            <h3>Próxima cita:</h3>
+            <p id="proximaCita"></p>
+        </div>
+    </div>
+    <script>
+    // Obtener el token JWT guardado por el login
+    const token = localStorage.getItem('jwt');
+    if (!token) {
+        alert("La sesión ha expirado o no has iniciado sesión.");
+        window.location.href = "/";
+    }
+
+    document.getElementById('formMascota').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const response = await fetch('/guardar_mascota', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+        const texto = await response.text();
+        alert(texto);
+    }
+
+    document.getElementById('formCita').onsubmit = async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const response = await fetch('/agendar_cita', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+        const cita = await response.text();
+        document.getElementById('proximaCita').textContent = cita;
+    }
+
+    document.getElementById('logoutForm').onsubmit = function() {
+        localStorage.removeItem('jwt');
+        localStorage.removeItem('rol');
+    }
+    </script>
+</body>
+</html>
